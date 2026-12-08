@@ -90,5 +90,52 @@
     });
   });
 
-
+  // blog: click a thumbnail to view it enlarged (arrows / Esc; prev-next within the post)
+  var thumbs = document.querySelectorAll('.post-media a');
+  if (thumbs.length) {
+    var box = document.createElement('div');
+    box.className = 'lightbox';
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<img alt=""><button class="lb-close" type="button" aria-label="Close">\u00d7</button>' +
+      '<button class="lb-prev" type="button" aria-label="Previous">\u2039</button>' +
+      '<button class="lb-next" type="button" aria-label="Next">\u203a</button><p class="lb-count"></p>';
+    document.body.appendChild(box);
+    var big = box.querySelector('img'), counter = box.querySelector('.lb-count');
+    var group = [], cur = 0, opener = null;
+    var show = function (n) {
+      cur = (n + group.length) % group.length;
+      big.src = group[cur].getAttribute('href');
+      counter.textContent = group.length > 1 ? (cur + 1) + ' / ' + group.length : '';
+    };
+    var close = function () {
+      box.hidden = true;
+      big.removeAttribute('src');
+      document.documentElement.style.overflow = '';
+      if (opener) opener.focus();
+    };
+    thumbs.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        opener = a;
+        group = Array.prototype.slice.call(a.parentNode.querySelectorAll('a'));
+        box.classList.toggle('single', group.length < 2);
+        show(group.indexOf(a));
+        box.hidden = false;
+        document.documentElement.style.overflow = 'hidden';
+        box.querySelector('.lb-close').focus();
+      });
+    });
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    box.querySelector('.lb-close').addEventListener('click', close);
+    box.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+    box.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft' && group.length > 1) show(cur - 1);
+      else if (e.key === 'ArrowRight' && group.length > 1) show(cur + 1);
+    });
+  }
 })();
