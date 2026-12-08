@@ -156,7 +156,7 @@ window.XL_DICT = {
 "newst.all": "全部动态 <span aria-hidden=\"true\">→</span>",
 "newsp.eyebrow": "动态",
 "newsp.title": "近期<span class=\"hl\">动态</span>",
-"newsp.count": "共 55 条 · 2021–2026",
+"newsp.count": "共 56 条 · 2021–2026",
 "page.news": "动态 | 刘鑫 Xin Liu",
 "hero.btnNews": "动态 <span aria-hidden=\"true\">→</span>"
 },
@@ -314,7 +314,7 @@ window.XL_DICT = {
 "newst.all": "すべてのニュース <span aria-hidden=\"true\">→</span>",
 "newsp.eyebrow": "ニュース",
 "newsp.title": "最近の<span class=\"hl\">活動</span>",
-"newsp.count": "全55件 · 2021–2026",
+"newsp.count": "全56件 · 2021–2026",
 "page.news": "ニュース | 刘鑫 Xin Liu",
 "hero.btnNews": "ニュース <span aria-hidden=\"true\">→</span>"
 }
