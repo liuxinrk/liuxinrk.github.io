@@ -20,14 +20,21 @@
     });
   }
 
-  // "show N / show all" lists
-  function limitList(list, n, button) {
+  // "show N / show all" lists; filter() may return a row test, and then every match shows
+  function limitList(list, n, button, filter) {
     var items = Array.prototype.slice.call(list.children);
     var expanded = false;
+    var matches = items.length;
     function render() {
-      items.forEach(function (li, i) { li.hidden = !expanded && i >= n; });
+      var f = filter ? filter() : null;
+      matches = 0;
+      items.forEach(function (li) {
+        var ok = !f || f(li);
+        li.hidden = !ok || (!f && !expanded && matches >= n);
+        if (ok) matches++;
+      });
       if (button) {
-        button.hidden = items.length <= n;
+        button.hidden = !!f || items.length <= n;
         button.textContent = expanded ? T('ui.showFewer', null, 'Show fewer')
           : T(button.dataset.key || 'ui.showAll', { n: items.length }, button.dataset.label);
       }
@@ -35,7 +42,11 @@
     if (button) button.addEventListener('click', function () { expanded = !expanded; render(); });
     renderers.push(render);
     render();
-    return { reset: function () { expanded = false; render(); } };
+    return {
+      reset: function () { expanded = false; render(); },
+      render: render,
+      count: function () { return matches; }
+    };
   }
 
   // publications: search + year filter + show more
@@ -71,14 +82,27 @@
     apply();
   }
 
-  // tab groups (presentations, projects): each panel limited, groups independent
+  // tab groups (presentations, projects): each panel limited, groups independent.
+  // A .toolbar right before the tabs (presentations) adds search + year filter across all panels.
   Array.prototype.forEach.call(document.querySelectorAll('.tabs'), function (group) {
     var tabs = Array.prototype.slice.call(group.querySelectorAll('.tab'));
-    tabs.forEach(function (tab) {
+    var bar = group.previousElementSibling;
+    var q = bar && bar.classList.contains('toolbar') ? bar.querySelector('input') : null;
+    var yearSel = q && bar.querySelector('select');
+    function filter() {
+      if (!q) return null;
+      var term = (q.value || '').trim().toLowerCase();
+      var yr = yearSel.value;
+      if (!term && !yr) return null;
+      return function (li) {
+        return (!term || li.textContent.toLowerCase().indexOf(term) !== -1) && (!yr || li.dataset.year === yr);
+      };
+    }
+    var panes = tabs.map(function (tab) {
       var panel = document.getElementById(tab.getAttribute('aria-controls'));
       var list = panel.querySelector('.rows');
       var btn = panel.querySelector('.more .btn');
-      var ctl = limitList(list, 5, btn);
+      var ctl = limitList(list, 5, btn, filter);
       tab.addEventListener('click', function () {
         tabs.forEach(function (t) {
           var sel = t === tab;
@@ -87,7 +111,29 @@
         });
         ctl.reset();
       });
+      var c = tab.querySelector('.c');
+      return { panel: panel, ctl: ctl, c: c, total: c ? c.textContent : '' };
     });
+    if (!q) return;
+    panes.forEach(function (p) {
+      p.empty = document.createElement('p');
+      p.empty.className = 'empty';
+      p.empty.hidden = true;
+      p.panel.appendChild(p.empty);
+    });
+    function update() {
+      var on = !!filter();
+      panes.forEach(function (p) {
+        p.ctl.render();
+        var n = p.ctl.count();
+        if (p.c) p.c.textContent = on ? n : p.total;
+        p.empty.textContent = T('talks.empty', null, 'No presentations match.');
+        p.empty.hidden = !on || n !== 0;
+      });
+    }
+    q.addEventListener('input', update);
+    yearSel.addEventListener('change', update);
+    renderers.push(update);
   });
 
   // blog: click a thumbnail to view it enlarged (arrows / Esc; prev-next within the post)

@@ -149,6 +149,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .toolbar input { flex: 1; min-width: 0; }
 .toolbar select { width: 160px; cursor: pointer; }
 .toolbar input:focus, .toolbar select:focus { outline: none; border-bottom-color: var(--gold); }
+.talk-tools { margin-bottom: 20px; }
 .rows { list-style: none; margin: 0; padding: 0; }
 .row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .row .idx { font: .74rem var(--mono); color: var(--gold); padding-top: 3px; }
