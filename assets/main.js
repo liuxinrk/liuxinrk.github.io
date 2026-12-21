@@ -94,10 +94,8 @@
       var term = (q.value || '').trim().toLowerCase();
       var yr = yearSel.value;
       if (!term && !yr) return null;
-      // data-year may list several years ("2020 2021 2022"): a project matches every year it runs
       return function (li) {
-        return (!term || li.textContent.toLowerCase().indexOf(term) !== -1) &&
-          (!yr || (' ' + li.dataset.year + ' ').indexOf(' ' + yr + ' ') !== -1);
+        return (!term || li.textContent.toLowerCase().indexOf(term) !== -1) && (!yr || li.dataset.year === yr);
       };
     }
     var panes = tabs.map(function (tab) {
