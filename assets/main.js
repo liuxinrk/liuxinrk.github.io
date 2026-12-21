@@ -83,7 +83,7 @@
   }
 
   // tab groups (presentations, projects): each panel limited, groups independent.
-  // A .toolbar right before the tabs (presentations) adds search + year filter across all panels.
+  // A .toolbar right before the tabs (presentations, projects) adds search + year filter across all panels.
   Array.prototype.forEach.call(document.querySelectorAll('.tabs'), function (group) {
     var tabs = Array.prototype.slice.call(group.querySelectorAll('.tab'));
     var bar = group.previousElementSibling;
@@ -94,8 +94,10 @@
       var term = (q.value || '').trim().toLowerCase();
       var yr = yearSel.value;
       if (!term && !yr) return null;
+      // data-year may list several years ("2020 2021 2022"): a project matches every year it runs
       return function (li) {
-        return (!term || li.textContent.toLowerCase().indexOf(term) !== -1) && (!yr || li.dataset.year === yr);
+        return (!term || li.textContent.toLowerCase().indexOf(term) !== -1) &&
+          (!yr || (' ' + li.dataset.year + ' ').indexOf(' ' + yr + ' ') !== -1);
       };
     }
     var panes = tabs.map(function (tab) {
@@ -127,7 +129,7 @@
         p.ctl.render();
         var n = p.ctl.count();
         if (p.c) p.c.textContent = on ? n : p.total;
-        p.empty.textContent = T('talks.empty', null, 'No presentations match.');
+        p.empty.textContent = T(bar.dataset.emptyKey, null, bar.dataset.empty);
         p.empty.hidden = !on || n !== 0;
       });
     }
