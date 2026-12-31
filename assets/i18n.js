@@ -198,7 +198,7 @@ window.XL_DICT = {
 "about.title": "<span class=\"hl\">カイアシ類の生理</span>から、<br>プランクトン工学まで。",
 "about.bio1": "刘鑫（Xin Liu）博士は、中国・広西科学院 広西海洋科学院の主任研究員です。プランクトン生態学とプランクトン工学という二つの分野を結ぶ研究に取り組んでいます。",
 "about.bio2": "プランクトン生態学では、カイアシ類の生理・生態に関する15年以上の研究をもとに、気候変動や人間活動がプランクトンの個体群動態をどのように変えるかを調べています。プランクトン工学では、プランクトンを実用に生かす藻類培養技術や排水処理技術を開発しています。",
-"about.more": "自我介绍（中文）",
+"about.more": "自我介绍",
 "award.1": "<a href=\"https://www.plankton.jp/sub11.html\" rel=\"noopener\" target=\"_blank\">日本プランクトン学会奨励賞</a><small>日本プランクトン学会 · 2021年3月22日</small>",
 "award.2": "<a href=\"https://limnology.org/funding/wetzel-sil-congress-travel-award/past-winners-wetzel-sil-congress-travel-award/\" rel=\"noopener\" target=\"_blank\">Wetzel Memorial Award</a><small>国際陸水学会（SIL） · 2022年4月18日</small>",
 "award.3": "<a href=\"https://www.jslim.jp/?page_id=446\" rel=\"noopener\" target=\"_blank\">日本陸水学会 国際交流奨励賞</a><small>日本陸水学会 · 2022年9月18日</small>",
