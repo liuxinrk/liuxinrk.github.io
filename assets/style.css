@@ -163,6 +163,12 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .row .body { font-size: .92rem; line-height: 1.6; }
 .row .body u, .row .body strong u, .row .body u strong { color: var(--primary); }
 .row[hidden] { display: none; }
+.row .abstract { grid-column: 2 / -1; max-width: min(59.77rem, 100% - 4.2rem); margin-top: -4px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); font-size: .82rem; }
+.row .abstract summary { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; cursor: pointer; font-weight: 600; color: var(--primary); list-style: none; }
+.row .abstract summary::-webkit-details-marker { display: none; }
+.row .abstract summary::after { content: ""; width: 7px; height: 7px; margin: -4px 2px 0 0; border: solid var(--gold); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .18s ease; }
+.row .abstract[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.row .abstract p { margin: 0; padding: 10px 14px 12px; border-top: 1px solid var(--line); line-height: 1.8; color: var(--ink); }
 .more { display: flex; justify-content: center; margin-top: 30px; }
 .empty { padding: 24px 0; color: var(--muted); }
 
@@ -304,6 +310,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .rcard { min-height: 0; }
   .row { grid-template-columns: 34px minmax(0, 1fr); }
   .row .side { grid-column: 2; text-align: left; max-width: none; }
+  .row .abstract { max-width: none; }
   .toolbar { flex-direction: column; gap: 4px; }
   .toolbar select { width: 100%; }
   .trows li, .news li { grid-template-columns: 1fr; gap: 4px; }
